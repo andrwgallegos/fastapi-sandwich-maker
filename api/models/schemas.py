@@ -1,11 +1,11 @@
 from datetime import datetime
 from typing import Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class SandwichBase(BaseModel):
     sandwich_name: str
-    price: float
+    price: float = Field(gt=0)
 
 
 class SandwichCreate(SandwichBase):
