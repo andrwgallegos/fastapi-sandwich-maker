@@ -21,7 +21,13 @@ app.add_middleware(
 )
 
 
-@app.post("/orders/", response_model=schemas.Order, tags=["Orders"])
+@app.post(
+    "/orders/",
+    response_model=schemas.Order,
+    tags=["Orders"],
+    summary="Create a new order",
+    description="Creates a new order with customer name and optional description"
+)
 def create_order(order: schemas.OrderCreate, db: Session = Depends(get_db)):
     return orders.create(db=db, order=order)
 
